@@ -500,7 +500,7 @@ class MainActivity : Activity() {
 
     private fun openBatterySettings() {
         try {
-            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATIONS_SETTINGS))
+            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         } catch (e: ActivityNotFoundException) {
             openAppInfo()
         }
