@@ -105,9 +105,16 @@
                         android:textSize="14sp" />
 
                     <Button
+                        android:id="@+id/heroEndEmergency"
+                        style="@style/WsButtonLight"
+                        android:layout_marginTop="16dp"
+                        android:text="End emergency (Manual reset)"
+                        android:visibility="gone" />
+
+                    <Button
                         android:id="@+id/heroButton"
                         style="@style/WsButtonLight"
-                        android:layout_marginTop="20dp" />
+                        android:layout_marginTop="12dp" />
                 </LinearLayout>
 
                 <!-- setup checklist -->
@@ -215,6 +222,21 @@
                                 android:text="saved to Drive" />
                         </LinearLayout>
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/statPendingText"
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btnRetryUploads"
+                        style="@style/WsButtonOutline"
+                        android:layout_marginTop="10dp"
+                        android:text="Retry pending uploads"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- recent activity -->
@@ -386,6 +408,12 @@
                         style="@style/WsButtonPrimary"
                         android:layout_marginTop="16dp"
                         android:text="Save Drive link" />
+
+                    <Button
+                        android:id="@+id/btnTestDrive"
+                        style="@style/WsButtonOutline"
+                        android:layout_marginTop="10dp"
+                        android:text="Test Drive link" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
@@ -544,6 +572,35 @@
                         style="@style/WsButtonOutline"
                         android:layout_marginTop="14dp"
                         android:text="Battery settings" />
+                </LinearLayout>
+
+                <!-- band & transfer test -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Band &amp; photo testing" />
+
+                    <TextView
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Test the local WiFi hotspot, BLE WiFi credentials, and 10-photo upload to Drive without sending emergency SMS alerts." />
+
+                    <Button
+                        android:id="@+id/btnTestTransfer"
+                        style="@style/WsButtonOutline"
+                        android:layout_marginTop="14dp"
+                        android:text="Test hotspot &amp; photo transfer" />
                 </LinearLayout>
 
                 <!-- about -->

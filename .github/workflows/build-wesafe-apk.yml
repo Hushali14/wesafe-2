@@ -34,9 +34,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build release APK
+      - name: Run unit tests & build release APK
         shell: bash
-        run: ./gradlew --no-daemon --console=plain assembleRelease 2>&1 | tee build.log
+        run: ./gradlew --no-daemon --console=plain testReleaseUnitTest assembleRelease 2>&1 | tee build.log
 
       - name: Copy errors to the run summary
         if: failure()

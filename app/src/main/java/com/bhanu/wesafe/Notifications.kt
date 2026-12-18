@@ -1,5 +1,6 @@
 package com.bhanu.wesafe
 
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,6 +8,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 
+@SuppressLint("MissingPermission")
 object Notifications {
     private const val CH_SERVICE = "wesafe_service"
     private const val CH_ALERT = "wesafe_alert"

@@ -41,12 +41,15 @@ class MainActivity : Activity() {
     private lateinit var heroCard: View
     private lateinit var heroTitle: TextView
     private lateinit var heroSub: TextView
+    private lateinit var heroEndEmergency: Button
     private lateinit var heroButton: Button
     private lateinit var setupContacts: TextView
     private lateinit var setupPermissions: TextView
     private lateinit var setupDrive: TextView
     private lateinit var statReceived: TextView
     private lateinit var statUploaded: TextView
+    private lateinit var statPendingText: TextView
+    private lateinit var btnRetryUploads: Button
     private lateinit var activityText: TextView
 
     private lateinit var name1: EditText
@@ -56,11 +59,13 @@ class MainActivity : Activity() {
     private lateinit var phone2: EditText
     private lateinit var phone3: EditText
     private lateinit var driveUrl: EditText
+    private lateinit var btnTestDrive: Button
 
     private lateinit var segSystem: TextView
     private lateinit var segLight: TextView
     private lateinit var segDark: TextView
     private lateinit var permList: TextView
+    private lateinit var btnTestTransfer: Button
     private lateinit var aboutText: TextView
 
     private lateinit var navHomeIcon: ImageView
@@ -122,12 +127,15 @@ class MainActivity : Activity() {
         heroCard = v(R.id.heroCard)
         heroTitle = v(R.id.heroTitle)
         heroSub = v(R.id.heroSub)
+        heroEndEmergency = v(R.id.heroEndEmergency)
         heroButton = v(R.id.heroButton)
         setupContacts = v(R.id.setupContacts)
         setupPermissions = v(R.id.setupPermissions)
         setupDrive = v(R.id.setupDrive)
         statReceived = v(R.id.statReceived)
         statUploaded = v(R.id.statUploaded)
+        statPendingText = v(R.id.statPendingText)
+        btnRetryUploads = v(R.id.btnRetryUploads)
         activityText = v(R.id.activityText)
 
         name1 = v(R.id.name1)
@@ -137,11 +145,13 @@ class MainActivity : Activity() {
         phone2 = v(R.id.phone2)
         phone3 = v(R.id.phone3)
         driveUrl = v(R.id.driveUrl)
+        btnTestDrive = v(R.id.btnTestDrive)
 
         segSystem = v(R.id.segSystem)
         segLight = v(R.id.segLight)
         segDark = v(R.id.segDark)
         permList = v(R.id.permList)
+        btnTestTransfer = v(R.id.btnTestTransfer)
         aboutText = v(R.id.aboutText)
 
         navHomeIcon = v(R.id.navHomeIcon)
@@ -176,10 +186,12 @@ class MainActivity : Activity() {
             recreate()
         }
 
+        heroEndEmergency.setOnClickListener {
+            BleService.endEmergency(this)
+        }
         heroButton.setOnClickListener {
             if (BleService.isRunning) {
                 BleService.stop(this)
-                AppState.showConnection("Protection is off")
             } else {
                 startProtection()
             }
@@ -187,10 +199,15 @@ class MainActivity : Activity() {
         setupContacts.setOnClickListener { showPage(1) }
         setupPermissions.setOnClickListener { showPage(2) }
         setupDrive.setOnClickListener { showPage(1) }
+        btnRetryUploads.setOnClickListener {
+            BleService.retryUploads(this)
+            toast("Retrying pending uploads...")
+        }
 
         v<Button>(R.id.btnSaveContacts).setOnClickListener { saveContacts() }
         v<Button>(R.id.btnTestSms).setOnClickListener { sendTestSms() }
         v<Button>(R.id.btnSaveDrive).setOnClickListener { saveDrive() }
+        btnTestDrive.setOnClickListener { testDrive() }
 
         segSystem.setOnClickListener { applyThemeMode(0) }
         segLight.setOnClickListener { applyThemeMode(1) }
@@ -199,6 +216,7 @@ class MainActivity : Activity() {
         v<Button>(R.id.btnGrant).setOnClickListener { requestMissing() }
         v<Button>(R.id.btnAppInfo).setOnClickListener { openAppInfo() }
         v<Button>(R.id.btnBattery).setOnClickListener { openBatterySettings() }
+        btnTestTransfer.setOnClickListener { toggleTestTransfer() }
     }
 
     // ------------------------------------------------------------------ pages
@@ -220,7 +238,7 @@ class MainActivity : Activity() {
             }
             else -> {
                 pageTitle.text = "Settings"
-                pageSub.text = "Appearance, permissions, background"
+                pageSub.text = "Appearance, permissions, testing"
             }
         }
         tintNav(navHomeIcon, navHomeText, index == 0)
@@ -245,7 +263,16 @@ class MainActivity : Activity() {
         refreshSetup()
         statReceived.text = AppState.photosReceived.toString()
         statUploaded.text = AppState.photosUploaded.toString()
-        activityText.text = AppState.recentText(6)
+        val pending = AppState.photosPending
+        if (pending > 0) {
+            statPendingText.visibility = View.VISIBLE
+            statPendingText.text = "$pending photo(s) waiting on phone to upload to Drive"
+            btnRetryUploads.visibility = if (Prefs.scriptUrl(this).isNotBlank()) View.VISIBLE else View.GONE
+        } else {
+            statPendingText.visibility = View.GONE
+            btnRetryUploads.visibility = View.GONE
+        }
+        activityText.text = AppState.recentText(8)
         refreshSettings()
     }
 
@@ -256,6 +283,7 @@ class MainActivity : Activity() {
         val title: String
         val sub: String
         val button: String
+        var showReset = false
 
         if (!running) {
             c1 = "#6B6477"
@@ -268,6 +296,16 @@ class MainActivity : Activity() {
             c2 = "#A8112B"
             title = "EMERGENCY ACTIVE"
             sub = "Alerting your contacts and collecting photos.\n" + AppState.connection
+            heroEndEmergency.text = "End emergency (Manual reset)"
+            showReset = true
+            button = "Turn off protection"
+        } else if (AppState.testTransfer) {
+            c1 = "#D97706"
+            c2 = "#92400E"
+            title = "TEST TRANSFER ACTIVE"
+            sub = "Hotspot & photo server active (no SMS sent).\n" + AppState.connection
+            heroEndEmergency.text = "Stop test transfer"
+            showReset = true
             button = "Turn off protection"
         } else if (AppState.bandConnected) {
             c1 = "#1FA971"
@@ -291,6 +329,7 @@ class MainActivity : Activity() {
         heroCard.background = bg
         heroTitle.text = title
         heroSub.text = sub
+        heroEndEmergency.visibility = if (showReset) View.VISIBLE else View.GONE
         heroButton.text = button
     }
 
@@ -317,6 +356,7 @@ class MainActivity : Activity() {
         else mark(setupContacts, "!", warn, "Add an emergency contact")
 
         if (Perms.criticalOk(this)) mark(setupPermissions, "✓", ok, "Permissions granted")
+        else if (Perms.hasApproximateOnlyLocation(this)) mark(setupPermissions, "!", warn, "Set Location to Precise in Settings")
         else mark(setupPermissions, "!", warn, "Permissions needed - tap to fix")
 
         if (Prefs.scriptUrl(this).isNotBlank()) mark(setupDrive, "✓", ok, "Google Drive backup is on")
@@ -339,19 +379,23 @@ class MainActivity : Activity() {
         styleSegment(segLight, mode == 1)
         styleSegment(segDark, mode == 2)
 
+        val approxOnly = Perms.hasApproximateOnlyLocation(this)
         val groups = Perms.groups()
         val sb = SpannableStringBuilder()
         for ((index, g) in groups.withIndex()) {
+            val isLoc = g.label.startsWith("Location")
             val granted = Perms.groupGranted(this, g)
-            val symbol = if (granted) "✓" else "✕"
+            val symbol = if (granted) "✓" else if (isLoc && approxOnly) "!" else "✕"
+            val symColor = Ui.color(
+                this,
+                if (granted) R.attr.wsOk else if (isLoc && approxOnly) R.attr.wsWarn else R.attr.wsDanger
+            )
+            val label = if (isLoc && approxOnly) "Location (Precise required - currently Approximate)" else g.label
             val s0 = sb.length
             sb.append(symbol).append("   ")
-            sb.setSpan(
-                ForegroundColorSpan(Ui.color(this, if (granted) R.attr.wsOk else R.attr.wsDanger)),
-                s0, s0 + symbol.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
+            sb.setSpan(ForegroundColorSpan(symColor), s0, s0 + symbol.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             val s1 = sb.length
-            sb.append(g.label)
+            sb.append(label)
             sb.setSpan(
                 ForegroundColorSpan(Ui.color(this, R.attr.wsText)),
                 s1, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
@@ -359,6 +403,12 @@ class MainActivity : Activity() {
             if (index < groups.size - 1) sb.append("\n")
         }
         permList.text = sb
+
+        btnTestTransfer.text = if (AppState.testTransfer) {
+            "Stop test transfer"
+        } else {
+            "Test hotspot & photo transfer"
+        }
 
         @Suppress("DEPRECATION")
         val version = try {
@@ -390,15 +440,23 @@ class MainActivity : Activity() {
         val phones = listOf(phone1, phone2, phone3)
         val list = ArrayList<Prefs.Contact>()
         for (i in 0 until 3) {
+            val contactName = names[i].text.toString().trim()
             val raw = phones[i].text.toString()
-            if (raw.isBlank()) continue
+            if (raw.isBlank()) {
+                if (contactName.isNotEmpty()) {
+                    phones[i].error = "Enter a phone number or clear the name"
+                    phones[i].requestFocus()
+                    return
+                }
+                continue
+            }
             val number = raw.filter { it.isDigit() || it == '+' }
             if (number.count { it.isDigit() } < 5) {
                 phones[i].error = "Enter a valid phone number"
                 phones[i].requestFocus()
                 return
             }
-            list.add(Prefs.Contact(names[i].text.toString().trim(), number))
+            list.add(Prefs.Contact(contactName, number))
         }
         Prefs.saveContacts(this, list)
         toast(if (list.isEmpty()) "Contacts cleared" else "Saved ${list.size} contact(s)")
@@ -407,14 +465,41 @@ class MainActivity : Activity() {
 
     private fun saveDrive() {
         val url = driveUrl.text.toString().trim()
-        if (url.isNotEmpty() && !url.startsWith("https://")) {
-            driveUrl.error = "The link must start with https://"
+        if (url.isNotEmpty() && !CloudUploader.isValidScriptUrl(url)) {
+            driveUrl.error = "Enter a valid https:// Apps Script URL"
             driveUrl.requestFocus()
             return
         }
         Prefs.setScriptUrl(this, url)
         toast(if (url.isEmpty()) "Drive backup turned off" else "Drive link saved")
         refresh()
+    }
+
+    private fun testDrive() {
+        val url = driveUrl.text.toString().trim()
+        if (url.isEmpty()) {
+            driveUrl.error = "Paste your Apps Script /exec link first"
+            driveUrl.requestFocus()
+            return
+        }
+        if (!CloudUploader.isValidScriptUrl(url)) {
+            driveUrl.error = "Enter a valid https:// Apps Script URL"
+            driveUrl.requestFocus()
+            return
+        }
+        btnTestDrive.isEnabled = false
+        btnTestDrive.text = "Testing Drive link..."
+        CloudUploader.testConnection(url) { ok, msg ->
+            if (isFinishing || isDestroyed) return@testConnection
+            btnTestDrive.isEnabled = true
+            btnTestDrive.text = "Test Drive link"
+            AppState.event(msg)
+            toast(msg)
+            if (ok && Prefs.scriptUrl(this).isBlank()) {
+                Prefs.setScriptUrl(this, url)
+                refresh()
+            }
+        }
     }
 
     private fun sendTestSms() {
@@ -432,7 +517,27 @@ class MainActivity : Activity() {
             this, numbers,
             "WeSafe test message. Nothing is wrong - this only checks that alerts reach you."
         )
-        toast("Test SMS sent to $sent contact(s)")
+        toast("Test SMS queued for $sent contact(s) - check Recent activity for carrier status")
+    }
+
+    private fun toggleTestTransfer() {
+        if (!BleService.isRunning) {
+            toast("Turn on protection on Home first")
+            showPage(0)
+            return
+        }
+        if (AppState.emergency) {
+            toast("An emergency is already active")
+            showPage(0)
+            return
+        }
+        if (AppState.testTransfer) {
+            BleService.endEmergency(this)
+            toast("Stopping test transfer")
+        } else {
+            BleService.startTestTransfer(this)
+            showPage(0)
+        }
     }
 
     private fun startProtection() {
@@ -480,6 +585,9 @@ class MainActivity : Activity() {
             pendingStart = false
             if (Perms.criticalOk(this)) {
                 BleService.start(this)
+            } else if (Perms.hasApproximateOnlyLocation(this)) {
+                toast("Please grant Precise location (not Approximate) in App info > Permissions.")
+                showPage(2)
             } else {
                 toast("Some permissions are missing. See Settings > Permissions.")
                 showPage(2)

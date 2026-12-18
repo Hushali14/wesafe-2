@@ -22,7 +22,7 @@ object Perms {
         }
         list.add(
             Group(
-                "Location (map link in the SMS)",
+                "Location (Precise required for SMS & hotspot)",
                 listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
                 true
             )
@@ -43,6 +43,10 @@ object Perms {
 
     private fun granted(ctx: Context, p: String) =
         ctx.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+
+    fun hasApproximateOnlyLocation(ctx: Context): Boolean =
+        granted(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) &&
+            !granted(ctx, Manifest.permission.ACCESS_FINE_LOCATION)
 
     fun groupGranted(ctx: Context, g: Group): Boolean = g.permissions.all { granted(ctx, it) }
 

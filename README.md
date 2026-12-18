@@ -32,11 +32,19 @@ The sun/moon button at the top right switches light and dark instantly.
 
 ## Google Drive upload (optional)
 
-Follow the steps at the top of `apps_script/Code.gs`, then paste the `/exec` link into **Contacts -> Google Drive backup**.
+Follow the steps at the top of `apps_script/Code.gs`, paste the `/exec` link into **Contacts -> Google Drive backup**, and tap **Test Drive link** to verify folder access.
+Photos accumulate in the Drive folder until `MAX_FOLDER_MB` (default `100` MB in `Code.gs`) is reached, at which point the oldest files are moved to Trash automatically.
+
+## Testing tools
+
+- **Contacts -> Send a test SMS**: queues a test SMS and logs carrier send status in *Recent activity*.
+- **Contacts -> Test Drive link**: checks that your Apps Script URL is deployed as *Anyone* and can open `FOLDER_ID`.
+- **Settings -> Test hotspot & photo transfer**: turns on the local hotspot and `:8080/upload` server and sends WiFi details to `WeSafe_ESP32` without sending emergency SMS.
+- **Home -> End emergency (Manual reset)**: clears an active emergency from the phone (also writes `"0"` to the band if writable and suppresses duplicate re-alerts while latched).
 
 ## Known limits
 
-- Never compiled on a real device by the author of this code: test the full flow (test SMS, button press, photo upload) before relying on it.
-- Some phones make a WPA3-only local hotspot that the ESP32 cannot join. The app logs a note in *Recent activity* when that happens.
+- Never compiled on a real device by the author of this code: test the full flow (test SMS, test Drive, test hotspot/photo upload, and live panic) before relying on it.
+- Some phones make a WPA3-only local hotspot that the ESP32 cannot join. The app logs a warning in *Recent activity* when that happens.
 - Location in the SMS uses the phone's last known position and then a fresh fix. Background-location permission is intentionally not requested.
 - This app helps raise an alarm; it does not replace calling emergency services (112 in India).

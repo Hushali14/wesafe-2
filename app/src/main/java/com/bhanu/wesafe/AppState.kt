@@ -12,15 +12,26 @@ object AppState {
     @Volatile var connection: String = "Protection is off"
     @Volatile var bandConnected: Boolean = false
     @Volatile var emergency: Boolean = false
+    @Volatile var testTransfer: Boolean = false
     @Volatile var photosReceived: Int = 0
     @Volatile var photosUploaded: Int = 0
+    @Volatile var photosPending: Int = 0
     @Volatile var listener: (() -> Unit)? = null
 
+    private var activeSessionPrefix: String = ""
     private val recent = ArrayList<String>()
-    private val main = Handler(Looper.getMainLooper())
+    private val main: Handler? by lazy {
+        try {
+            Looper.getMainLooper()?.let { Handler(it) }
+        } catch (_: Throwable) {
+            null
+        }
+    }
 
     private fun changed() {
-        main.post { listener?.invoke() }
+        val l = listener ?: return
+        val h = main
+        if (h != null) h.post { listener?.invoke() } else l.invoke()
     }
 
     fun showConnection(text: String) {
@@ -33,13 +44,29 @@ object AppState {
         changed()
     }
 
-    fun markEmergency(active: Boolean) {
-        emergency = active
-        if (active) {
-            photosReceived = 0
-            photosUploaded = 0
-        }
+    @Synchronized
+    fun startSession(prefix: String, isEmergency: Boolean) {
+        activeSessionPrefix = prefix
+        emergency = isEmergency
+        testTransfer = !isEmergency
+        photosReceived = 0
+        photosUploaded = 0
         changed()
+    }
+
+    @Synchronized
+    fun clearSession() {
+        emergency = false
+        testTransfer = false
+        changed()
+    }
+
+    fun markEmergency(active: Boolean) {
+        if (active) {
+            startSession("", isEmergency = true)
+        } else {
+            clearSession()
+        }
     }
 
     @Synchronized
@@ -47,7 +74,10 @@ object AppState {
         val time = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
         recent.add(0, "$time   $text")
         while (recent.size > 40) recent.removeAt(recent.size - 1)
-        Log.i("WeSafe", text)
+        try {
+            Log.i("WeSafe", text)
+        } catch (_: Throwable) {
+        }
         changed()
     }
 
@@ -58,14 +88,37 @@ object AppState {
     }
 
     @Synchronized
-    fun photoReceived() {
-        photosReceived++
+    fun photoReceived(fileName: String = "") {
+        if (activeSessionPrefix.isEmpty() || fileName.isEmpty() || fileName.startsWith(activeSessionPrefix)) {
+            photosReceived++
+        }
         changed()
     }
 
     @Synchronized
-    fun photoUploaded() {
-        photosUploaded++
+    fun photoUploaded(fileName: String = "") {
+        if (activeSessionPrefix.isEmpty() || fileName.isEmpty() || fileName.startsWith(activeSessionPrefix)) {
+            photosUploaded++
+        }
         changed()
+    }
+
+    fun setPendingCount(count: Int) {
+        photosPending = count.coerceAtLeast(0)
+        changed()
+    }
+
+    @Synchronized
+    fun resetForTest() {
+        connection = "Protection is off"
+        bandConnected = false
+        emergency = false
+        testTransfer = false
+        photosReceived = 0
+        photosUploaded = 0
+        photosPending = 0
+        activeSessionPrefix = ""
+        recent.clear()
+        listener = null
     }
 }

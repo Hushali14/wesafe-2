@@ -15,9 +15,14 @@ class HotspotManager(context: Context) {
     private var reservation: WifiManager.LocalOnlyHotspotReservation? = null
 
     fun start(onReady: (ssid: String, password: String) -> Unit, onFail: (String) -> Unit) {
-        if (reservation != null) {
-            // already running: hand the same credentials out again
-            creds(reservation!!)?.let { onReady(it.first, it.second); return }
+        val existing = reservation
+        if (existing != null) {
+            val existingCreds = creds(existing)
+            if (existingCreds != null && existingCreds.first.isNotEmpty()) {
+                onReady(existingCreds.first, existingCreds.second)
+                return
+            }
+            stop()
         }
         try {
             wifi.startLocalOnlyHotspot(object : WifiManager.LocalOnlyHotspotCallback() {
@@ -26,14 +31,19 @@ class HotspotManager(context: Context) {
                     if (Build.VERSION.SDK_INT >= 30 &&
                         r.softApConfiguration.securityType == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE
                     ) {
-                        AppState.event("Note: this phone made a WPA3-only hotspot; the band may not be able to join it")
+                        AppState.event("Warning: phone created a WPA3-only hotspot; ESP32 firmware must support WPA3")
                     }
                     val c = creds(r)
-                    if (c == null || c.first.isEmpty()) onFail("hotspot started but no name/password was given")
-                    else onReady(c.first, c.second)
+                    if (c == null || c.first.isEmpty()) {
+                        stop()
+                        onFail("hotspot started but no name/password was given")
+                    } else {
+                        onReady(c.first, c.second)
+                    }
                 }
 
                 override fun onFailed(reason: Int) {
+                    reservation = null
                     val why = when (reason) {
                         ERROR_NO_CHANNEL -> "no free WiFi channel"
                         ERROR_INCOMPATIBLE_MODE -> "turn off your normal hotspot/tethering first"
