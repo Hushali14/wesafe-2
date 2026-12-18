@@ -68,7 +68,7 @@ class HotspotManager(context: Context) {
     fun stop() {
         try {
             reservation?.close()
-        } catch (_: Exception) {
+        } catch (ignored: Exception) {
         }
         reservation = null
     }
