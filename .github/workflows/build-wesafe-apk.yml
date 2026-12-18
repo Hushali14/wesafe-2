@@ -1,0 +1,56 @@
+name: Build WeSafe APK
+
+# Download the APK from:  Actions -> Build WeSafe APK -> latest run -> Artifacts -> wesafe-apk
+# If the build fails, open the run and read the "Summary" page: the compiler errors are copied there.
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check folder layout
+        run: |
+          test -f settings.gradle.kts || { echo "settings.gradle.kts must be at the top of the repo"; exit 1; }
+          test -f app/build.gradle.kts || { echo "app/build.gradle.kts is missing"; exit 1; }
+          test -f app/wesafe-sideload.jks || { echo "app/wesafe-sideload.jks is missing"; exit 1; }
+          dups=$(find app/src -name '*.kt' -printf '%f\n' | sort | uniq -d)
+          if [ -n "$dups" ]; then echo "Duplicate Kotlin files (delete the extra copies):"; echo "$dups"; exit 1; fi
+          echo "Layout OK:"; find app/src -name '*.kt'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build release APK
+        shell: bash
+        run: ./gradlew --no-daemon --console=plain assembleRelease 2>&1 | tee build.log
+
+      - name: Copy errors to the run summary
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo '### Build errors'
+            echo '```'
+            grep -E '^e: |AAPT|error:|What went wrong' -A4 build.log | head -120
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wesafe-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

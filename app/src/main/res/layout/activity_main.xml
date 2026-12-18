@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wsBg"
+    android:orientation="vertical">
+
+    <!-- top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/pageTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WeSafe"
+                android:textColor="?attr/wsText"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pageSub"
+                style="@style/WsBody"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Your safety companion" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnQuickTheme"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="Switch light or dark mode"
+            android:padding="11dp"
+            android:src="@drawable/ic_contrast" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ============================== HOME ============================== -->
+        <ScrollView
+            android:id="@+id/pageHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:id="@+id/heroCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="vertical"
+                    android:padding="22dp">
+
+                    <ImageView
+                        android:id="@+id/heroIcon"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_shield"
+                        android:tint="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/heroTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/heroSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textColor="#E6FFFFFF"
+                        android:textSize="14sp" />
+
+                    <Button
+                        android:id="@+id/heroButton"
+                        style="@style/WsButtonLight"
+                        android:layout_marginTop="20dp" />
+                </LinearLayout>
+
+                <!-- setup checklist -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Setup" />
+
+                    <TextView
+                        android:id="@+id/setupContacts"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="4dp"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/setupPermissions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="4dp"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/setupDrive"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="4dp"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <!-- live numbers -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Evidence photos" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/statReceived"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textColor="?attr/wsText"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                style="@style/WsBody"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="from the band" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/statUploaded"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textColor="?attr/wsText"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                style="@style/WsBody"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="saved to Drive" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- recent activity -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Recent activity" />
+
+                    <TextView
+                        android:id="@+id/activityText"
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ============================ CONTACTS ============================ -->
+        <ScrollView
+            android:id="@+id/pageContacts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Emergency contacts" />
+
+                    <TextView
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="These people get an SMS with your live location the moment the band raises an alarm. Add up to three." />
+
+                    <TextView
+                        style="@style/WsLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CONTACT 1" />
+
+                    <EditText
+                        android:id="@+id/name1"
+                        style="@style/WsInput"
+                        android:hint="Name"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName|textCapWords" />
+
+                    <EditText
+                        android:id="@+id/phone1"
+                        style="@style/WsInput"
+                        android:layout_marginTop="8dp"
+                        android:hint="Phone number, e.g. +91 98765 43210"
+                        android:importantForAutofill="no"
+                        android:inputType="phone" />
+
+                    <TextView
+                        style="@style/WsLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CONTACT 2" />
+
+                    <EditText
+                        android:id="@+id/name2"
+                        style="@style/WsInput"
+                        android:hint="Name"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName|textCapWords" />
+
+                    <EditText
+                        android:id="@+id/phone2"
+                        style="@style/WsInput"
+                        android:layout_marginTop="8dp"
+                        android:hint="Phone number"
+                        android:importantForAutofill="no"
+                        android:inputType="phone" />
+
+                    <TextView
+                        style="@style/WsLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CONTACT 3" />
+
+                    <EditText
+                        android:id="@+id/name3"
+                        style="@style/WsInput"
+                        android:hint="Name"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName|textCapWords" />
+
+                    <EditText
+                        android:id="@+id/phone3"
+                        style="@style/WsInput"
+                        android:layout_marginTop="8dp"
+                        android:hint="Phone number"
+                        android:importantForAutofill="no"
+                        android:inputType="phone" />
+
+                    <Button
+                        android:id="@+id/btnSaveContacts"
+                        style="@style/WsButtonPrimary"
+                        android:layout_marginTop="20dp"
+                        android:text="Save contacts" />
+
+                    <Button
+                        android:id="@+id/btnTestSms"
+                        style="@style/WsButtonOutline"
+                        android:layout_marginTop="10dp"
+                        android:text="Send a test SMS" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Google Drive backup (optional)" />
+
+                    <TextView
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Paste the web app link from your Google Apps Script (see apps_script/Code.gs). Evidence photos are then copied to your Drive over mobile data. Leave empty to keep photos on this phone only." />
+
+                    <EditText
+                        android:id="@+id/driveUrl"
+                        style="@style/WsInput"
+                        android:layout_marginTop="12dp"
+                        android:hint="https://script.google.com/macros/s/.../exec"
+                        android:importantForAutofill="no"
+                        android:inputType="textUri" />
+
+                    <Button
+                        android:id="@+id/btnSaveDrive"
+                        style="@style/WsButtonPrimary"
+                        android:layout_marginTop="16dp"
+                        android:text="Save Drive link" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ============================ SETTINGS ============================ -->
+        <ScrollView
+            android:id="@+id/pageSettings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- appearance / mode -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Appearance" />
+
+                    <TextView
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Choose how WeSafe looks. System follows your phone's light or dark setting." />
+
+                    <LinearLayout
+                        android:id="@+id/themeSegment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_seg"
+                        android:orientation="horizontal"
+                        android:padding="4dp">
+
+                        <TextView
+                            android:id="@+id/segSystem"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:paddingTop="11dp"
+                            android:paddingBottom="11dp"
+                            android:text="System"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/segLight"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:paddingTop="11dp"
+                            android:paddingBottom="11dp"
+                            android:text="Light"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/segDark"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:paddingTop="11dp"
+                            android:paddingBottom="11dp"
+                            android:text="Dark"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- permissions -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Permissions" />
+
+                    <TextView
+                        android:id="@+id/permList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingMultiplier="1.3"
+                        android:textSize="15sp" />
+
+                    <Button
+                        android:id="@+id/btnGrant"
+                        style="@style/WsButtonPrimary"
+                        android:layout_marginTop="16dp"
+                        android:text="Grant permissions" />
+
+                    <TextView
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Can't tick SMS? Phones can lock this permission for apps installed outside the Play Store. Open App info, tap the three dots at the top right, choose Allow restricted settings, then grant again." />
+
+                    <Button
+                        android:id="@+id/btnAppInfo"
+                        style="@style/WsButtonOutline"
+                        android:layout_marginTop="12dp"
+                        android:text="Open App info" />
+                </LinearLayout>
+
+                <!-- background -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Keep it running" />
+
+                    <TextView
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Some phones stop background apps to save battery. Set WeSafe to Not optimised / Unrestricted so protection keeps working with the screen off." />
+
+                    <Button
+                        android:id="@+id/btnBattery"
+                        style="@style/WsButtonOutline"
+                        android:layout_marginTop="14dp"
+                        android:text="Battery settings" />
+                </LinearLayout>
+
+                <!-- about -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/WsCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="About" />
+
+                    <TextView
+                        android:id="@+id/aboutText"
+                        style="@style/WsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- bottom navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_nav"
+        android:orientation="horizontal"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp">
+
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navHomeIcon"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="Home"
+                android:src="@drawable/ic_home" />
+
+            <TextView
+                android:id="@+id/navHomeText"
+                style="@style/WsNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navContacts"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navContactsIcon"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="Contacts"
+                android:src="@drawable/ic_people" />
+
+            <TextView
+                android:id="@+id/navContactsText"
+                style="@style/WsNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contacts" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navSettingsIcon"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="Settings"
+                android:src="@drawable/ic_tune" />
+
+            <TextView
+                android:id="@+id/navSettingsText"
+                style="@style/WsNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Settings" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

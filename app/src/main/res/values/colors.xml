@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- light mode -->
+    <color name="bg_light">#F7F5FA</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_alt_light">#EFEBF5</color>
+    <color name="text_light">#1D1A24</color>
+    <color name="text_dim_light">#6B6477</color>
+    <color name="outline_light">#E3DEEA</color>
+    <color name="primary_light">#6C3BE0</color>
+    <color name="on_primary_light">#FFFFFF</color>
+    <color name="ok_light">#14895B</color>
+    <color name="warn_light">#B96F00</color>
+    <color name="danger_light">#D6264A</color>
+
+    <!-- dark mode -->
+    <color name="bg_dark">#0F0D14</color>
+    <color name="surface_dark">#1A1722</color>
+    <color name="surface_alt_dark">#26212F</color>
+    <color name="text_dark">#F2EFF7</color>
+    <color name="text_dim_dark">#A39CB1</color>
+    <color name="outline_dark">#2F2A3A</color>
+    <color name="primary_dark">#B39BFF</color>
+    <color name="on_primary_dark">#1A0B40</color>
+    <color name="ok_dark">#4FD6A0</color>
+    <color name="warn_dark">#F2B84B</color>
+    <color name="danger_dark">#FF6B86</color>
+
+    <color name="launcher_bg">#6C3BE0</color>
+</resources>

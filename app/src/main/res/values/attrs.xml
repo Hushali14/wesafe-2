@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="wsBg" format="color" />
+    <attr name="wsSurface" format="color" />
+    <attr name="wsSurfaceAlt" format="color" />
+    <attr name="wsText" format="color" />
+    <attr name="wsTextDim" format="color" />
+    <attr name="wsOutline" format="color" />
+    <attr name="wsPrimary" format="color" />
+    <attr name="wsOnPrimary" format="color" />
+    <attr name="wsOk" format="color" />
+    <attr name="wsWarn" format="color" />
+    <attr name="wsDanger" format="color" />
+</resources>

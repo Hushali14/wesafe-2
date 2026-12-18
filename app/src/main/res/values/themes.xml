@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="WeSafeLight" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/primary_light</item>
+        <item name="android:colorPrimary">@color/primary_light</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="android:statusBarColor">@color/bg_light</item>
+        <item name="android:navigationBarColor">@color/surface_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="wsBg">@color/bg_light</item>
+        <item name="wsSurface">@color/surface_light</item>
+        <item name="wsSurfaceAlt">@color/surface_alt_light</item>
+        <item name="wsText">@color/text_light</item>
+        <item name="wsTextDim">@color/text_dim_light</item>
+        <item name="wsOutline">@color/outline_light</item>
+        <item name="wsPrimary">@color/primary_light</item>
+        <item name="wsOnPrimary">@color/on_primary_light</item>
+        <item name="wsOk">@color/ok_light</item>
+        <item name="wsWarn">@color/warn_light</item>
+        <item name="wsDanger">@color/danger_light</item>
+    </style>
+
+    <style name="WeSafeDark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/primary_dark</item>
+        <item name="android:colorPrimary">@color/primary_dark</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/surface_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="wsBg">@color/bg_dark</item>
+        <item name="wsSurface">@color/surface_dark</item>
+        <item name="wsSurfaceAlt">@color/surface_alt_dark</item>
+        <item name="wsText">@color/text_dark</item>
+        <item name="wsTextDim">@color/text_dim_dark</item>
+        <item name="wsOutline">@color/outline_dark</item>
+        <item name="wsPrimary">@color/primary_dark</item>
+        <item name="wsOnPrimary">@color/on_primary_dark</item>
+        <item name="wsOk">@color/ok_dark</item>
+        <item name="wsWarn">@color/warn_dark</item>
+        <item name="wsDanger">@color/danger_dark</item>
+    </style>
+
+    <!-- Used by the manifest: follows the phone's setting so there is no white flash at start-up -->
+    <style name="WeSafeAuto" parent="WeSafeLight" />
+</resources>
