@@ -140,7 +140,7 @@ class BleService : Service() {
         gattOps.clear()
         opBusy = false
         gatt?.let {
-            try { it.disconnect(); it.close() } catch (_: Exception) {}
+            try { it.disconnect(); it.close() } catch (ignored: Exception) {}
         }
         gatt = null
         panicChar = null; ssidChar = null; passChar = null
@@ -199,7 +199,7 @@ class BleService : Service() {
         scanning = false
         try {
             getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner?.stopScan(scanCallback)
-        } catch (_: Exception) {
+        } catch (ignored: Exception) {
         }
     }
 
@@ -258,7 +258,7 @@ class BleService : Service() {
                     AppState.showConnection("Connected - setting up...")
                     handler.postDelayed({ if (gatt === g) g.discoverServices() }, 600)
                 } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
-                    try { g.close() } catch (_: Exception) {}
+                    try { g.close() } catch (ignored: Exception) {}
                     if (gatt === g) {
                         gatt = null
                         panicChar = null; ssidChar = null; passChar = null
