@@ -84,7 +84,7 @@ class CloudUploader(private val ctx: Context) {
             }
             try {
                 Thread.sleep(2000L * attempt)
-            } catch (_: InterruptedException) {
+            } catch (ignored: InterruptedException) {
                 return
             }
         }
